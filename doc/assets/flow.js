@@ -55,7 +55,8 @@
       if (a.hash === '#' + id) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     });
-    language.href = target + (id ? '#' + id : '');
+    // Keep the chosen anchor stable during scrolling and keyboard focus changes.
+    if (!location.hash) language.href = target + (id ? '#' + id : '');
   }
   window.addEventListener('scroll', currentSection, {passive:true});
   const copy = $('#copy'), copyLabel = $('#copy span'), initialLabel = copyLabel.textContent;
