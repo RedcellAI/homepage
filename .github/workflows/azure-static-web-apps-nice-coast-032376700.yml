@@ -27,3 +27,23 @@ jobs:
           api_location: ""
           output_location: "doc"     # ✅ 실제 배포할 디렉토리도 동일하게
 
+      - name: Verify published Korean and English pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          verify_page() {
+            local page="$1" source="$2" output="$RUNNER_TEMP/redcellai-published.html"
+            for attempt in 1 2 3 4; do
+              if curl --fail --silent --show-error --compressed --max-time 20 "$page" -o "$output" &&
+                 cmp -s "$source" "$output"; then
+                echo "Verified $page matches $source"
+                return 0
+              fi
+              if [ "$attempt" -lt 4 ]; then sleep 10; fi
+            done
+            echo "::error::Published $page does not match $source"
+            return 1
+          }
+          verify_page https://www.redcell-ai.com/ doc/index.html
+          verify_page https://www.redcell-ai.com/en/ doc/en/index.html
