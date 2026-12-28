@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from subprocess import run
+from tempfile import TemporaryDirectory
 from time import sleep
 
 ROOT = Path(__file__).resolve().parents[1] / "doc"
@@ -45,13 +46,23 @@ class Page(HTMLParser):
             self.block = None
 
 
-def check(host, path):
+def check(host, path, revalidate=False):
     source = (ROOT / path.strip("/") / "index.html").read_bytes()
     url = host + path
-    response = run([
-        "curl", "--silent", "--show-error", "--compressed", "--max-time", "15",
-        "--max-filesize", "1048576", "--write-out", "%{http_code}", url,
-    ], stdout=-1)
+    with TemporaryDirectory() as folder:
+        headers = Path(folder) / "response.headers"
+        options = ["--header", "Cache-Control: no-cache"] if revalidate else []
+        response = run([
+            "curl", "--silent", "--show-error", "--compressed", "--max-time", "15",
+            "--max-filesize", "1048576", "--write-out", "%{http_code}",
+            "--dump-header", str(headers), *options, url,
+        ], stdout=-1)
+        if headers.exists():
+            for line in headers.read_text(encoding="latin-1").splitlines():
+                if line.partition(":")[0].lower() in {
+                    "cf-cache-status", "age", "cache-control", "last-modified", "expires", "x-cache"
+                }:
+                    print("  " + line[:160], flush=True)
     data, status = response.stdout[:-3], response.stdout[-3:]
     print(url, "HTTP", status.decode("ascii", "replace"), flush=True)
     if response.returncode or status != b"200":
@@ -72,8 +83,9 @@ def verify(host, path):
     for attempt in range(3):
         if attempt:
             sleep(10)
-        result = check(host, path)
-        if result != "mismatch":
+        # If a stale response is served, request revalidation, then test an ordinary visit.
+        result = check(host, path, revalidate=(attempt == 1))
+        if result in ("restricted", "unavailable") or (result == "match" and attempt != 1):
             break
     return result
 
