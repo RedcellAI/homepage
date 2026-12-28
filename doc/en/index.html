@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RedcellAI | Flow cytometry data exploration</title>
+<meta name="description" content="Explore RedcellAI’s research software for analyzing flow cytometry files, identifying candidate rare populations and comparing samples. See the development roadmap and research collaboration options.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.redcell-ai.com/en/">
+<link rel="alternate" hreflang="ko" href="https://www.redcell-ai.com/">
+<link rel="alternate" hreflang="en" href="https://www.redcell-ai.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.redcell-ai.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RedcellAI">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.redcell-ai.com/en/">
+<meta property="og:title" content="RedcellAI | Flow cytometry data exploration">
+<meta property="og:description" content="Explore RedcellAI’s research software for analyzing flow cytometry files, identifying candidate rare populations and comparing samples. See the development roadmap and research collaboration options.">
+<meta property="og:image" content="https://raw.githubusercontent.com/RedcellAI/homepage/main/images/logo_2025.png">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/site.css?v=20261228">
+<script defer src="/assets/flow.js?v=20261228"></script>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#home" aria-label="RedcellAI home"><img src="/assets/mark.svg" width="30" height="38" alt="">RedcellAI</a>
+  <nav id="nav" aria-label="Main navigation"><a href="#analysis">FCS analysis</a><a href="#applications">Applications</a><a href="#roadmap">Roadmap</a><a href="#about">About</a><a href="#contact" class="mobile-contact">Contact us</a></nav>
+  <div class="actions">
+   <a id="language" href="/" lang="ko" hreflang="ko" aria-label="한국어로 전환"><svg class="i i-globe" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>KO</a>
+   <a class="pill" href="#contact">Contact us<svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="i i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="headline">
+ <div class="wrap intro">
+  <div class="lead">
+   <p class="kicker">FLOW CYTOMETRY ANALYTICS</p>
+   <h1 id="headline">Find <em>patterns</em><br>in cell data</h1>
+   <p>RedcellAI is developing research software to identify candidate rare cell populations and compare samples in flow cytometry data.</p>
+   <div class="hero-actions">
+    <a class="primary" href="#analysis">See the workflow<svg class="i i-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="secondary" href="#roadmap">Our roadmap<svg class="i i-down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+   </div>
+  </div>
+  <figure class="space">
+   <div class="plot">
+    <canvas id="cloud" width="1200" height="960" tabindex="0" aria-describedby="plot-hint" aria-label="Synthetic cell population scatter plot. Rotate using the arrow keys."></canvas>
+    <div class="annotation" id="callout">Candidate rare group</div>
+   </div>
+   <figcaption>
+    <span id="plot-hint"><svg class="i i-rotate" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9a10 4.5 0 1 0 14 0M12 4v15m-3-3 3 3 3-3M5 5v4h4"/></svg><span>Drag to rotate</span></span>
+    <span class="fig-note">Synthetic illustration</span>
+    <div class="controls">
+     <div class="views" role="group" aria-label="Plot dimensions">
+      <button type="button" data-dim="3" aria-pressed="true">3D</button><button type="button" data-dim="2" aria-pressed="false">2D</button>
+     </div>
+     <button class="reset" type="button" title="Reset view" aria-label="Reset view"><svg class="i i-reset" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+   </figcaption>
+  </figure>
+ </div>
+</section>
+<section id="analysis" class="band">
+ <div class="wrap">
+  <p class="kicker">FCS WORKFLOW</p>
+  <div class="split-title"><h2>From FCS files to candidate groups</h2>
+   <span class="note">Illustrative research workflow</span>
+  </div>
+  <div class="walk">
+   <div class="steps"><button class="step" type="button" aria-pressed="true" data-step="0" aria-controls="example"><span class="number">01</span><span class="step-label"><strong>View the distribution</strong><span class="explain">An FCS file stores individual measurements from a flow cytometer. Plot two channels to see where events concentrate.</span></span><svg class="i i-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="step" type="button" aria-pressed="false" data-step="1" aria-controls="example"><span class="number">02</span><span class="step-label"><strong>Find candidate populations</strong><span class="explain">Mark a small group that might be hard to see beside a larger population. Researchers can examine its shape and compare it with nearby events.</span></span><svg class="i i-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="step" type="button" aria-pressed="false" data-step="2" aria-controls="example"><span class="number">03</span><span class="step-label"><strong>Compare samples</strong><span class="explain">Apply the same channels and region to two samples. Compare the proportion of events that fall within that region in each sample.</span></span><svg class="i i-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+   <figure id="example">
+    <div class="example-head"><span class="fig-title">Sample A</span><span class="sim">Synthetic data</span></div>
+    <canvas id="detail" width="1200" height="560" aria-hidden="true"></canvas>
+    <figcaption id="reading" aria-live="polite">Each dot represents one recorded event.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+<section id="applications" class="section">
+ <div class="wrap">
+  <p class="kicker">APPLICATIONS</p>
+  <h2>How research teams could use RedcellAI</h2>
+  <div class="use-grid"><article><svg class="i i-flask" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v6L4 19a1.5 1.5 0 0 0 1.5 2h13a1.5 1.5 0 0 0 1.5-2L14 9V3M8 13c3-2 5 2 8 0M11 17h.2"/></svg><div class="sector">Research laboratories</div><h3>Develop a hypothesis</h3><p>Check whether a small population overlooked in earlier analysis recurs in other samples, then narrow the focus of a follow-up experiment.</p><a href="mailto:info@redcell-ai.com?subject=%5BRedcellAI%5D%20Propose%20a%20study">Propose a study<svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article><svg class="i i-building" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h12v17M16 10h5v11M2 21h20M8 9h4m-2-2v4m-2 10v-6h4v6"/></svg><div class="sector">Hospital research teams</div><h3>Track differences over time</h3><p>Compare population distributions across time points and flag the samples and regions that merit another look.</p><a href="mailto:info@redcell-ai.com?subject=%5BRedcellAI%5D%20Discuss%20validation">Discuss validation<svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article><svg class="i i-device" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 11h3l2-4 3 7 1.5-3H18"/></svg><div class="sector">Instrument and software teams</div><h3>Explore integration</h3><p>Map instrument channels and output formats, then assess how results could fit into existing laboratory software.</p><a href="mailto:info@redcell-ai.com?subject=%5BRedcellAI%5D%20Discuss%20integration">Discuss integration<svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article></div>
+ </div>
+</section>
+<section id="roadmap" class="section">
+ <div class="wrap">
+  <p class="kicker">BUSINESS ROADMAP</p>
+  <h2>FCS business roadmap</h2>
+  <p class="subtitle">We are building the analysis engine. Results and feedback from research partners will guide the next steps.</p>
+  <ol class="timeline"><li><div class="rail"><span>01</span></div><div class="milestone"><span class="state">In development</span><h3>Analysis engine</h3><p>Read FCS files, analyze multiple channels together and identify regions for review.</p></div></li><li><div class="rail"><span>02</span></div><div class="milestone"><span class="state">Next</span><h3>Independent evaluation</h3><p>Compare methods on previously unseen samples and assess both missed populations and false positives.</p></div></li><li><div class="rail"><span>03</span></div><div class="milestone"><span class="state">Planned</span><h3>Research pilots</h3><p>Test review tools and reports with research teams. Measure analysis time and reproducibility in their workflows.</p></div></li><li><div class="rail"><span>04</span></div><div class="milestone"><span class="state">Under consideration</span><h3>Research software release</h3><p>Use pilot findings to assess institutional licensing and integration with instruments and analysis platforms.</p></div></li></ol>
+ </div>
+</section>
+<section class="section" id="about">
+ <div class="wrap about-grid">
+  <div>
+   <p class="kicker">ABOUT REDCELLAI</p>
+   <h2>About RedcellAI</h2>
+   <p>RedcellAI is a data analytics brand operated by ITMedic Co., Ltd. Our earlier work on blood test data led us to develop software that helps researchers explore measurements at the level of individual cells.</p>
+   <div class="company-line">Operator<strong>ITMedic Co., Ltd.</strong></div>
+   <div class="company-line">CEO<strong>Jubeam Lee</strong></div>
+   <div class="history"><span>2025.05</span><p>Accepted into NVIDIA Inception and the Google for Startups Cloud Program</p></div>
+  </div>
+  <div id="faq">
+   <p class="kicker">FAQ</p>
+   <h2>Common questions</h2>
+   <details><summary>Can I analyze an FCS file on this site?<svg class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>The interactive example uses synthetic data. This site does not accept file uploads or analyze your samples.</p></details><details><summary>Can these candidates be used for diagnosis?<svg class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>No. The software is being developed to suggest regions for research review. Clinical validity has not been established. Do not use these results for diagnosis or treatment decisions.</p></details><details><summary>How can we propose a collaboration?<svg class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Email your institution, research question, instrument and channels of interest. We can discuss scope and institutional review requirements before any data exchange.</p></details>
+  </div>
+ </div>
+</section>
+<section id="contact">
+ <div class="wrap contact-wrap">
+  <div>
+   <p class="kicker">CONTACT</p>
+   <h2>Research and technology partnerships</h2>
+   <p>Tell us about your research and institution. Please leave patient information and original FCS files out of your email.</p>
+  </div>
+  <div class="contact-actions">
+   <a class="email" href="mailto:info@redcell-ai.com?subject=%5BRedcellAI%5D%20FCS%20collaboration%20inquiry">info@redcell-ai.com <svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   <button type="button" id="copy" aria-live="polite"><svg class="i i-copy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span>Copy email</span></button>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#home" aria-label="RedcellAI home"><img src="/assets/mark.svg" width="30" height="38" alt="">RedcellAI</a><small>© 2026 ITMedic Co., Ltd. · Research software in development</small><a class="toplink" href="#home">Back to top<svg class="i i-up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></div></footer>
+</body>
+</html>

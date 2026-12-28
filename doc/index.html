@@ -1,338 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>RedcellAI – Diagnostic AI Platform</title>
-<!-- ✅ SEO Meta Tags -->
-<meta content="RedcellAI is an AI-powered diagnostic platform for blood tests (CBC, CMA, etc.) with anomaly detection, personalized conversational AI, and SHAP explainability." name="description"/>
-<meta content="AI blood test, CBC analysis, medical AI, anomaly detection, RedcellAI, SHAP, Gemini, conversational AI, clinical decision support" name="keywords"/>
-<meta content="RedcellAI" name="author"/>
-<!-- ✅ Open Graph -->
-<meta content="RedcellAI – Diagnostic AI Platform" property="og:title"/>
-<meta content="AI platform that analyzes blood test data, detects anomalies (FN=0), and powers explainable, conversational healthcare reports." property="og:description"/>
-<meta content="https://www.redcell-ai.com/images/logo_2025.png" property="og:image"/>
-<meta content="https://www.redcell-ai.com/" property="og:url"/>
-<meta content="website" property="og:type"/>
-
-<!-- Styles -->
-<style>
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  margin: 0 auto;
-  padding: 1rem;
-  max-width: 960px;
-  width: 95%;
-  line-height: 1.6;
-  color: #333;
-  background-color: #f9fbfc;
-}
-h1, h2 { color: #003b71; margin-bottom: 0.5rem; }
-h1 { font-size: 2rem; }
-h2 { font-size: 1.5rem; }
-p, li { font-size: 1rem; }
-.section {
-  background: #fff;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  border-radius: 6px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-}
-
-/* Navigation */
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #002e5b;
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  margin-bottom: 2rem;
-}
-.logo { display: flex; align-items: center; }
-.logo img { height: 32px; margin-right: 0.5rem; }
-.logo span { color: #fff; font-weight: bold; font-size: 1.25rem; }
-.nav-links { display: flex; flex-wrap: wrap; }
-.nav-links a {
-  color: #fff;
-  text-decoration: none;
-  margin: 0.25rem 0.75rem;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-/* Table */
-.pricing-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-.pricing-table th, .pricing-table td {
-  border: 1px solid #ddd;
-  padding: 0.75rem;
-  text-align: left;
-}
-.pricing-table th { background-color: #f3f6f9; }
-
-/* Responsive Table */
-@media (max-width: 480px) {
-  .pricing-table, .pricing-table thead, .pricing-table tbody,
-  .pricing-table th, .pricing-table td, .pricing-table tr {
-    display: block; width: 100%;
-  }
-  .pricing-table thead tr { position: absolute; top: -9999px; left: -9999px; }
-  .pricing-table tr { margin-bottom: 1rem; }
-  .pricing-table td {
-    border: none;
-    border-bottom: 1px solid #eee;
-    position: relative;
-    padding-left: 50%;
-  }
-  .pricing-table td:before {
-    position: absolute; top: 0; left: 0; width: 45%;
-    padding-left: 0.75rem; font-weight: bold; white-space: nowrap;
-  }
-  .pricing-table td:nth-of-type(1):before { content: "Plan"; }
-  .pricing-table td:nth-of-type(2):before { content: "Description"; }
-  .pricing-table td:nth-of-type(3):before { content: "Price"; }
-}
-
-/* Blog Cards */
-.blog-card-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-.blog-card {
-  flex: 1 1 300px;
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 1rem;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-  transition: transform 0.2s ease;
-}
-.blog-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-.blog-card h3 { margin-top: 0; color: #003b71; }
-.blog-card a { text-decoration: none; color: #0072c6; font-weight: bold; }
-
-img, video { max-width: 100%; height: auto; }
-
-/* Scroll-to-top button */
-#scrollTopBtn {
-  position: fixed; bottom: 20px; right: 20px;
-  padding: 10px; border: none; border-radius: 50%;
-  background-color: #003366; color: #fff;
-  font-size: 1.25rem; cursor: pointer;
-  display: none; z-index: 1000;
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RedcellAI | 유세포분석 FCS 데이터 탐색 소프트웨어</title>
+<meta name="description" content="㈜아이티메딕의 RedcellAI는 FCS 파일에서 희귀 세포 집단 후보를 탐색하고 검체 간 분포를 비교하는 연구용 소프트웨어를 개발합니다. 분석 예시, 사업 로드맵과 공동연구 방법을 알아보세요.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.redcell-ai.com/">
+<link rel="alternate" hreflang="ko" href="https://www.redcell-ai.com/">
+<link rel="alternate" hreflang="en" href="https://www.redcell-ai.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.redcell-ai.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RedcellAI">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://www.redcell-ai.com/">
+<meta property="og:title" content="RedcellAI | 유세포분석 FCS 데이터 탐색 소프트웨어">
+<meta property="og:description" content="㈜아이티메딕의 RedcellAI는 FCS 파일에서 희귀 세포 집단 후보를 탐색하고 검체 간 분포를 비교하는 연구용 소프트웨어를 개발합니다. 분석 예시, 사업 로드맵과 공동연구 방법을 알아보세요.">
+<meta property="og:image" content="https://raw.githubusercontent.com/RedcellAI/homepage/main/images/logo_2025.png">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/site.css?v=20261228">
+<script defer src="/assets/flow.js?v=20261228"></script>
 </head>
-<body>
-<!-- Navigation -->
-<nav>
-  <div class="logo">
-    <img alt="RedcellAI Logo" src="https://raw.githubusercontent.com/RedcellAI/homepage/main/images/logo_2025.png"/>
-    <span>RedcellAI</span>
+<body id="home">
+<a class="skip" href="#main">본문 바로가기</a>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#home" aria-label="RedcellAI 처음으로"><img src="/assets/mark.svg" width="30" height="38" alt="">RedcellAI</a>
+  <nav id="nav" aria-label="주요 메뉴"><a href="#analysis">FCS 분석</a><a href="#applications">활용 분야</a><a href="#roadmap">로드맵</a><a href="#about">회사 소개</a><a href="#contact" class="mobile-contact">협력 문의</a></nav>
+  <div class="actions">
+   <a id="language" href="/en/" lang="en" hreflang="en" aria-label="Switch to English"><svg class="i i-globe" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+   <a class="pill" href="#contact">협력 문의<svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기 또는 닫기"><svg class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="i i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   </div>
-  <div class="nav-links">
-    <a href="#home">Home</a>
-    <a href="#product-intro">Product</a>
-    <a href="#vision">Vision</a>
-    <a href="#request-demo">Demo</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#team">Team</a>
-    <a href="#faq">FAQ</a>
-    <a href="#bulletin">News</a>
-    <a href="#contact">Contact</a>
+ </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="headline">
+ <div class="wrap intro">
+  <div class="lead">
+   <p class="kicker">FLOW CYTOMETRY ANALYTICS</p>
+   <h1 id="headline">세포 데이터 속<br><em>숨은 패턴</em>을 찾다</h1>
+   <p>RedcellAI는 유세포분석 데이터에서 희귀 세포 집단 후보를 찾고 검체 간 차이를 비교하는 연구용 소프트웨어를 개발합니다.</p>
+   <div class="hero-actions">
+    <a class="primary" href="#analysis">분석 과정 보기<svg class="i i-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="secondary" href="#roadmap">사업 로드맵<svg class="i i-down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+   </div>
   </div>
-</nav>
-
-<!-- Hero -->
-<section class="section" id="home">
-  <h1>Reasoning AI + Personalized Clinical Conversations</h1>
-  <p>
-    RedcellAI analyzes CBC/CMA to detect hidden anomalies (FN=0 target),
-    explains <em>why</em> with SHAP, and opens a bilingual, role-aware
-    conversation for doctors and patients — from insights to action.
-  </p>
+  <figure class="space">
+   <div class="plot">
+    <canvas id="cloud" width="1200" height="960" tabindex="0" aria-describedby="plot-hint" aria-label="합성 세포 분포를 나타낸 산점도. 방향키로 회전할 수 있습니다."></canvas>
+    <div class="annotation" id="callout">희귀 집단 후보</div>
+   </div>
+   <figcaption>
+    <span id="plot-hint"><svg class="i i-rotate" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9a10 4.5 0 1 0 14 0M12 4v15m-3-3 3 3 3-3M5 5v4h4"/></svg><span>드래그하여 회전</span></span>
+    <span class="fig-note">합성 데이터 예시</span>
+    <div class="controls">
+     <div class="views" role="group" aria-label="차원 선택">
+      <button type="button" data-dim="3" aria-pressed="true">3D</button><button type="button" data-dim="2" aria-pressed="false">2D</button>
+     </div>
+     <button class="reset" type="button" title="시점 초기화" aria-label="시점 초기화"><svg class="i i-reset" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+   </figcaption>
+  </figure>
+ </div>
 </section>
-
-<!-- Vision & Demo -->
-<section class="section" id="vision">
-  <h2>🚀 Our Vision</h2>
-  <p style="margin-bottom:1rem;">
-    RedcellAI is building the world’s first <strong>Reasoning AI for Healthcare</strong>
-    with a <strong>personalized conversational mode</strong> for both doctors and patients.
-    We don’t stop at anomaly detection — we generate role-aware, explainable dialogues
-    that help clinicians decide faster and patients act earlier.
-  </p>
-  <div class="blog-card-container">
-    <div class="blog-card">
-      <h3>🎥 Watch Our Demo</h3>
-      <p>See how RedcellAI turns routine labs into explainable, conversational insights.</p>
-      <iframe width="100%" height="315"
-        src="https://www.youtube.com/embed/AWkyF_ZRRi0"
-        title="RedcellAI Demo"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
-    </div>
-    <div class="blog-card">
-      <h3>💬 Personalized Interaction Mode</h3>
-      <p>
-        <strong>Doctor Mode:</strong> SHAP-linked differentials, red-flag cues (FN=0 target),
-        guideline snippets, PDF export.<br/>
-        <strong>Patient Mode:</strong> plain-language summaries, next-step guidance,
-        lifestyle tips, bilingual (KO/EN).<br/>
-        <strong>Safety:</strong> guardrails, uncertainty cues, feedback logging.
-      </p>
-      <ul style="margin-top:0.5rem;">
-        <li>Role-aware prompts (Clinician ↔ Patient)</li>
-        <li>Question generation tied to SHAP features</li>
-        <li>Multilingual output (KO/EN) & reading-level control</li>
-        <li>Feedback → continuous learning → better conversations</li>
-      </ul>
-    </div>
-    <div class="blog-card">
-      <h3>🧠 Why We’re Different</h3>
-      <p>
-        <strong>Reasoning</strong> (not just scores) + <strong>FN=0 anomaly engine</strong>
-        + <strong>Gemini-powered dialogue</strong> = measurable clinical impact.
-      </p>
-      <ul style="margin-top:0.5rem;">
-        <li>Ensemble outlier detection (IF/AE/LOF)</li>
-        <li>SHAP explanations → questions → actions</li>
-        <li>Doctor-grade outputs (differentials, red flags)</li>
-        <li>EMR/PDF/API integration</li>
-      </ul>
-    </div>
+<section id="analysis" class="band">
+ <div class="wrap">
+  <p class="kicker">FCS WORKFLOW</p>
+  <div class="split-title"><h2>FCS 파일에서 후보 집단까지</h2>
+   <span class="note">연구용 분석 예시</span>
   </div>
-</section>
-
-<!-- News -->
-<section class="section" id="bulletin">
-  <h2>News &amp; Updates</h2>
-  <ul>
-    <p style="text-align:center; margin-top:1rem;">
-      <img alt="NVIDIA Inception Badge" src="https://raw.githubusercontent.com/RedcellAI/homepage/main/images/nvidia-inception-program-badge-rgb-for-screen.jpg" width="150"/>
-    </p>
-    <li><strong>May 2025:</strong> 🎉 RedcellAI approved for the <strong>NVIDIA Inception Program</strong>.
-      <a href="https://raw.githubusercontent.com/RedcellAI/homepage/main/doc/Gmail%20-%20Welcome%20to%20NVIDIA%20Inception!.pdf" target="_blank">📄 View Approval</a>
-    </li>
-    <li><strong>May 2025:</strong> 🎉 RedcellAI selected for the <strong>Google for Startups Cloud Program</strong>, receiving $25,000 in credits.
-      <a href="https://raw.githubusercontent.com/RedcellAI/homepage/main/doc/RedCellAI%20Mail%20-%20%5BApproved%5D%20RedCellAI_%20You%E2%80%99re%20Approved%20for%20the%20Google%20for%20Startups%20Cloud%20Program.pdf" target="_blank">📄 View Approval</a>
-    </li>
-  </ul>
-</section>
-
-<!-- Blog -->
-<section class="section" id="blog">
-  <h2>RedcellAI Blog</h2>
-  <div class="blog-card-container">
-    <div class="blog-card">
-      <h3>🧠 Pilot 4.0: Ensemble AI for Blood Test Interpretation</h3>
-      <p>We’ve launched Pilot 4.0 using Isolation Forest, XGBoost, AutoEncoder, SHAP, and Gemini Pro for explainable diagnostics.</p>
-      <a href="https://medium.com/@jubeam_40608/redcellai-pilot-4-0-ensemble-ai-for-scalable-blood-test-interpretation-65504467acc6" target="_blank">Read more →</a>
-    </div>
-    <div class="blog-card">
-      <h3>🧠 We Built an AI That Reads Blood Tests Like a Hematologist</h3>
-      <img src="https://raw.githubusercontent.com/RedcellAI/homepage/main/images/ai-explains-banner-small.png"
-           alt="AI explains banner"
-           style="width: 180px; margin: 0.75rem 0; border-radius: 6px;" />
-      <p>
-        Discover how we built an AI assistant that not only detects hematologic abnormalities,
-        but also <strong>reasons</strong> and <strong>explains</strong> like a hematologist —
-        using SHAP, Gemini, and zero-tolerance outlier detection.
-      </p>
-      <p>
-        👉 <a href="https://medium.com/@jubeam_40608/we-built-an-ai-that-reads-blood-tests-like-a-hematologist-5fec867d8220" target="_blank">
-          Read full article →
-        </a>
-      </p>
-    </div>
+  <div class="walk">
+   <div class="steps"><button class="step" type="button" aria-pressed="true" data-step="0" aria-controls="example"><span class="number">01</span><span class="step-label"><strong>세포 분포 확인</strong><span class="explain">FCS 파일은 유세포분석 장비가 측정한 신호를 기록합니다. 두 측정 항목을 축으로 놓고 각 점이 어디에 모이는지 살펴봅니다.</span></span><svg class="i i-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="step" type="button" aria-pressed="false" data-step="1" aria-controls="example"><span class="number">02</span><span class="step-label"><strong>희귀 집단 후보 탐색</strong><span class="explain">큰 집단에 가려지기 쉬운 작은 무리를 표시합니다. 연구자는 표시된 영역의 모양과 점의 밀도를 주변과 비교합니다.</span></span><svg class="i i-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="step" type="button" aria-pressed="false" data-step="2" aria-controls="example"><span class="number">03</span><span class="step-label"><strong>검체 간 차이 비교</strong><span class="explain">같은 측정 항목과 영역을 두 검체에 적용합니다. 영역 안의 점이 전체에서 차지하는 비율을 나란히 비교합니다.</span></span><svg class="i i-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+   <figure id="example">
+    <div class="example-head"><span class="fig-title">검체 A</span><span class="sim">합성 데이터</span></div>
+    <canvas id="detail" width="1200" height="560" aria-hidden="true"></canvas>
+    <figcaption id="reading" aria-live="polite">점 하나가 장비에 기록된 이벤트 하나를 나타냅니다.</figcaption>
+   </figure>
   </div>
+ </div>
 </section>
-
-<!-- Product Intro -->
-<section class="section" id="product-intro">
-  <h2>Product Introduction</h2>
-  <p>
-    RedcellAI combines unsupervised learning (IF, LOF, AE) with generative AI (Gemini)
-    to analyze blood tests, detect anomalies, generate reports, and enable interactive Q&A.
-  </p>
+<section id="applications" class="section">
+ <div class="wrap">
+  <p class="kicker">APPLICATIONS</p>
+  <h2>연구 현장에서의 활용 방안</h2>
+  <div class="use-grid"><article><svg class="i i-flask" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v6L4 19a1.5 1.5 0 0 0 1.5 2h13a1.5 1.5 0 0 0 1.5-2L14 9V3M8 13c3-2 5 2 8 0M11 17h.2"/></svg><div class="sector">대학·연구소</div><h3>새로운 연구 가설 발굴</h3><p>기존 분석에서 놓친 작은 집단이 다른 검체에서도 나타나는지 살펴보고 후속 실험 대상을 좁힙니다.</p><a href="mailto:info@redcell-ai.com?subject=%5BRedcellAI%5D%20%EA%B3%B5%EB%8F%99%EC%97%B0%EA%B5%AC%20%EC%A0%9C%EC%95%88">공동연구 제안<svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article><svg class="i i-building" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h12v17M16 10h5v11M2 21h20M8 9h4m-2-2v4m-2 10v-6h4v6"/></svg><div class="sector">병원 연구팀</div><h3>검체 간 변화 검토</h3><p>관찰 시점에 따라 세포 집단의 분포가 어떻게 달라지는지 비교하고, 연구자가 다시 볼 검체와 영역을 정리합니다.</p><a href="mailto:info@redcell-ai.com?subject=%5BRedcellAI%5D%20%EA%B2%80%EC%A6%9D%20%EC%97%B0%EA%B5%AC%20%EB%AC%B8%EC%9D%98">검증 연구 문의<svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article><svg class="i i-device" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 11h3l2-4 3 7 1.5-3H18"/></svg><div class="sector">장비·소프트웨어 기업</div><h3>분석 기능 연동 검토</h3><p>장비별 FCS 파일의 채널 구성과 출력 형식을 확인하고 기존 소프트웨어에 분석 결과를 연결할 방법을 검토합니다.</p><a href="mailto:info@redcell-ai.com?subject=%5BRedcellAI%5D%20%EA%B8%B0%EC%88%A0%20%ED%98%91%EB%A0%A5%20%EB%AC%B8%EC%9D%98">기술 협력 문의<svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article></div>
+ </div>
 </section>
-
-<!-- Demo -->
-<section class="section" id="request-demo">
-  <h2>Request a Demo</h2>
-  <p>
-    We’re now accepting beta pilot applications from clinics and institutions. 
-    <a href="https://forms.gle/JnkMNici9Xads7yy5" target="_blank">Apply here</a>.
-  </p>
+<section id="roadmap" class="section">
+ <div class="wrap">
+  <p class="kicker">BUSINESS ROADMAP</p>
+  <h2>FCS 사업 로드맵</h2>
+  <p class="subtitle">현재는 분석 엔진을 개발하고 있습니다. 이후 단계는 검증 결과와 협력기관의 요구에 따라 조정합니다.</p>
+  <ol class="timeline"><li><div class="rail"><span>01</span></div><div class="milestone"><span class="state">개발 중</span><h3>분석 엔진 개발</h3><p>FCS 파일을 읽고, 여러 측정 항목을 함께 분석해 연구자가 검토할 후보 영역을 표시합니다.</p></div></li><li><div class="rail"><span>02</span></div><div class="milestone"><span class="state">다음 단계</span><h3>독립 데이터 검증</h3><p>개발에 사용하지 않은 검체로 기존 분석 방법과 비교합니다. 놓친 집단과 잘못 표시한 후보를 함께 확인합니다.</p></div></li><li><div class="rail"><span>03</span></div><div class="milestone"><span class="state">계획</span><h3>기관 공동 실증</h3><p>연구기관과 함께 검토 화면과 보고서 형식을 시험하고, 실제 분석에 필요한 시간과 재현성을 평가합니다.</p></div></li><li><div class="rail"><span>04</span></div><div class="milestone"><span class="state">검토 예정</span><h3>연구용 제품화</h3><p>검증 결과를 바탕으로 기관용 소프트웨어 제공 방식과 장비·분석 플랫폼 연동을 검토합니다.</p></div></li></ol>
+ </div>
 </section>
-
-<!-- Pricing -->
-<section class="section" id="pricing">
-  <h2>Pricing</h2>
-  <table class="pricing-table">
-    <thead><tr><th>Plan</th><th>Description</th><th>Price</th></tr></thead>
-    <tbody>
-      <tr><td>Starter Clinic</td><td>Up to 300 tests/month, auto reports</td><td>$99/month</td></tr>
-      <tr><td>Pro Clinic</td><td>Up to 1,000 tests/month, SHAP explainability</td><td>$249/month</td></tr>
-      <tr><td>API Plan</td><td>JSON API for EMRs/Insurers</td><td>$0.20/test</td></tr>
-    </tbody>
-  </table>
-  <p style="font-size:0.9rem;">* 3-month free pilot available for Korean clinics during beta.</p>
+<section class="section" id="about">
+ <div class="wrap about-grid">
+  <div>
+   <p class="kicker">ABOUT REDCELLAI</p>
+   <h2>레드셀AI 소개</h2>
+   <p>RedcellAI는 ㈜아이티메딕이 운영하는 데이터 분석 브랜드입니다. 혈액검사 데이터 분석에서 출발해, 개별 세포 수준의 측정값을 연구자가 탐색할 수 있는 소프트웨어를 개발하고 있습니다.</p>
+   <div class="company-line">운영사<strong>㈜아이티메딕</strong></div>
+   <div class="company-line">대표<strong>이주범</strong></div>
+   <div class="history"><span>2025.05</span><p>NVIDIA Inception 및 Google for Startups Cloud 프로그램 선정</p></div>
+  </div>
+  <div id="faq">
+   <p class="kicker">FAQ</p>
+   <h2>자주 묻는 질문</h2>
+   <details><summary>지금 웹에서 FCS 파일을 분석할 수 있나요?<svg class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>이 페이지에서는 합성 데이터로 분석 방식을 체험할 수 있습니다. 실제 파일 업로드와 분석 서비스는 제공하지 않습니다.</p></details><details><summary>표시된 후보를 진단에 사용할 수 있나요?<svg class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>아니요. 연구자가 후속 검토할 영역을 제안하는 도구를 개발하고 있습니다. 임상적 유효성은 확인되지 않았으며 진단이나 치료 결정에 사용할 수 없습니다.</p></details><details><summary>공동연구는 어떻게 제안하나요?<svg class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>소속 기관, 연구 질문, 사용 장비와 측정 항목을 이메일로 알려주세요. 데이터 제공에 앞서 연구 범위와 기관별 승인 절차를 함께 협의합니다.</p></details>
+  </div>
+ </div>
 </section>
-
-<!-- Team -->
-<section class="section" id="team">
-  <h2>Our Team</h2>
-  <ul>
-    <li><strong>Jubeam Lee (CEO)</strong> – AI product &amp; startup veteran.</li>
-    <li><strong>Hyun-Ju Seo (CTO)</strong> – SaaS &amp; ML operations expert.</li>
-    <li><strong>Dr. Jaewoo Song (Clinical Advisor)</strong> – Professor, Yonsei University Hospital.</li>
-  </ul>
+<section id="contact">
+ <div class="wrap contact-wrap">
+  <div>
+   <p class="kicker">CONTACT</p>
+   <h2>공동연구 및 기술 협력 문의</h2>
+   <p>연구 주제와 기관명을 알려주세요. 환자 정보나 원본 FCS 파일은 이메일에 첨부하지 마세요.</p>
+  </div>
+  <div class="contact-actions">
+   <a class="email" href="mailto:info@redcell-ai.com?subject=%5BRedcellAI%5D%20FCS%20%EC%97%B0%EA%B5%AC%20%ED%98%91%EB%A0%A5%20%EB%AC%B8%EC%9D%98">info@redcell-ai.com <svg class="i i-out" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   <button type="button" id="copy" aria-live="polite"><svg class="i i-copy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span>이메일 복사</span></button>
+  </div>
+ </div>
 </section>
-
-<!-- AI Summary -->
-<section class="section" id="ai-summary">
-  <h2>Powered by RedcellAI</h2>
-  <ul>
-    <li>🔬 91.2% accuracy in CBC-based disease detection</li>
-    <li>📊 SHAP &amp; Gemini for model interpretability</li>
-    <li>🤝 Collaboration with Yonsei University Severance Hospital</li>
-  </ul>
-</section>
-
-<!-- FAQ -->
-<section class="section" id="faq">
-  <h2>FAQ</h2>
-  <p><strong>What data does RedcellAI use?</strong><br/>CBC, CMA, and clinical chemistry panels.</p>
-  <p><strong>Can I try it with real data?</strong><br/>Yes — upload sample CBC results in our demo.</p>
-  <p><strong>Is the platform secure?</strong><br/>Data encrypted in transit & at rest; HIPAA-ready.</p>
-</section>
-
-<!-- Contact -->
-<section class="section" id="contact">
-  <h2>Contact Us</h2>
-  <p>Email: <a href="mailto:info@redcell-ai.com">info@redcell-ai.com</a></p>
-  <p>© 2025 RedcellAI. All rights reserved.</p>
-</section>
-
-<!-- Scroll-to-top -->
-<button aria-label="Scroll to top" id="scrollTopBtn">↑</button>
-<script>
-  const topBtn = document.getElementById('scrollTopBtn');
-  window.addEventListener('scroll', () => {
-    topBtn.style.display = window.scrollY > 200 ? 'block' : 'none';
-  });
-  topBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-</script>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#home" aria-label="RedcellAI 처음으로"><img src="/assets/mark.svg" width="30" height="38" alt="">RedcellAI</a><small>© 2026 ㈜아이티메딕 · 연구용 소프트웨어 개발 중</small><a class="toplink" href="#home">맨 위로<svg class="i i-up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></div></footer>
 </body>
 </html>
