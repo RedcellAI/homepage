@@ -1,11 +1,11 @@
 """Check both public pages after Azure deploys the static site."""
 from html.parser import HTMLParser
 from pathlib import Path
+from subprocess import run
 from time import sleep
-from urllib.request import urlopen
-from urllib.error import URLError
 
 ROOT = Path(__file__).resolve().parents[1] / "doc"
+ORIGIN = "https://nice-coast-032376700.6.azurestaticapps.net"
 SITE = "https://www.redcell-ai.com"
 
 
@@ -45,34 +45,49 @@ class Page(HTMLParser):
             self.block = None
 
 
-def check(path):
+def check(host, path):
     source = (ROOT / path.strip("/") / "index.html").read_bytes()
+    url = host + path
+    response = run([
+        "curl", "--silent", "--show-error", "--compressed", "--max-time", "15",
+        "--max-filesize", "1048576", "--write-out", "%{http_code}", url,
+    ], stdout=-1)
+    data, status = response.stdout[:-3], response.stdout[-3:]
+    print(url, "HTTP", status.decode("ascii", "replace"), flush=True)
+    if response.returncode or status != b"200":
+        # Surface network restrictions separately. Never treat denial as a match.
+        return "restricted" if status in (b"403", b"429") else "unavailable"
     expected = Page(source)
-    url = SITE + path
     try:
-        with urlopen(url, timeout=15) as response:
-            data = response.read(1024 * 1024)
-            actual = Page(data)
-            checks = {field: getattr(actual, field) == getattr(expected, field)
-                      for field in ("lang", "copy", "anchors", "assets")}
-            cache = response.headers.get("CF-Cache-Status", "-")
-            age = response.headers.get("Age", "-")
-            print(url, response.status, "cache", cache, "age", age,
-                  "identical bytes", data == source, "blocks", len(actual.copy), checks, flush=True)
-            return response.status == 200 and response.url == url and all(checks.values())
-    except (URLError, OSError, UnicodeError) as error:
-        print(url, type(error).__name__, getattr(error, "code", ""), flush=True)
-        return False
+        actual = Page(data)
+    except UnicodeError:
+        return "mismatch"
+    checks = {field: getattr(actual, field) == getattr(expected, field)
+              for field in ("lang", "copy", "anchors", "assets")}
+    print("Identical bytes", data == source, "content blocks", len(actual.copy), checks, flush=True)
+    return "match" if all(checks.values()) else "mismatch"
+
+
+def verify(host, path):
+    for attempt in range(3):
+        if attempt:
+            sleep(10)
+        result = check(host, path)
+        if result != "mismatch":
+            break
+    return result
 
 
 if __name__ == "__main__":
-    pending = ["/", "/en/"]
-    for attempt in range(4):
-        if attempt:
-            sleep(10)
-        pending = [path for path in pending if not check(path)]
-        if not pending:
-            print("Verified both public pages against the deployed source.")
-            break
-    if pending:
-        raise SystemExit("Public content mismatch on " + ", ".join(pending))
+    errors = []
+    for host in (ORIGIN, SITE):
+        for path in ("/", "/en/"):
+            result = verify(host, path)
+            if result == "match":
+                print("Verified", host + path, flush=True)
+            elif host == SITE and result == "restricted":
+                print("::warning::Public URL denied the runner request. Check in browser: " + host + path)
+            else:
+                errors.append(host + path + " " + result)
+    if errors:
+        raise SystemExit(", ".join(errors))
